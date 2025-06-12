@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link href='https://fonts.googleapis.com/css?family=K2D' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+
+    <style>
+        * {
+        scroll-behavior: smooth;
+        }
+
+    body{
+        background-color: black;
+        background-image: url('images/Confetti Shapes.png');
+    }
+    .bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+    } 
+    .nav {
+    position: sticky;
+    width: 100%;
+    text-align: center;
+    
+    }
+    .nav.active {
+    display: block;
+    }
+    ul {
+    list-style: none;
+    padding: 15px 0;
+    }
+    li {
+    display: inline-block;
+    margin: 10px;
+    padding: 10px 15px;
+    border-radius: 25px;
+    transition: 0.3s ease;
+    }
+    a {
+    text-decoration: none;
+    color: white; /* Bright red */
+    font-size: 25px;
+    font-family: 'Poppins', sans-serif;
+    }
+
+    a:hover {
+        color: rgb(255, 80, 80);
+        text-shadow:
+    0 0 10px #ff1a1a,
+    0 0 20px #ff1a1a,
+    0 0 30px #ff4d4d,
+    0 0 50px #ff4d4d,
+    0 0 80px #ff6666;
+    }
+    .icons{
+        margin-bottom: -4%;
+        margin-left: 10px;
+        justify-content: space-between;
+        
+    }
+    .main{
+        color: white;
+        text-align: center;
+    }
+
+    h1{ 
+    font-family: 'K2D', sans-serif;
+    font-size: 110px;
+    color: #ec0231;
+    text-shadow:
+    0 0 0px #ff003c,
+    0 0 0px #ff003c,
+    0 0 0px #ff003c,
+    0 0 80px #ff003c,
+    0 0 1000px #ff0000;
+    }
+    
+    .media{
+        margin-top: 5%;
+        margin-left: 39%;
+    }
+
+    h2{
+        text-align: center;
+        font-family: 'K2D', sans-serif;
+        font-size: 100px;
+        color: #ec0231;
+        text-shadow:
+    0 0 0px #ff003c,
+    0 0 0px #ff003c,
+    0 0 0px #ff003c,
+    0 0 80px #ff003c,
+    0 0 1000px #ff0000;
+    }
+
+        /* .logo{
+            margin-left: 9%; 
+        } */
+
+    .skills{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+        text-align: center;
+        color: white;
+    }
+
+    .about-image {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+}
+
+.about-image img {
+    float: left;
+    margin-top: -29%;
+    padding-left: 8%;
+    width: 300px;
+    max-width: 90%;
+    border-radius: 20px;
+}
+
+    .project {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 50px;
+    padding: 40px;
+}
+
+.project-img {
+    width: 400px;
+    max-width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+}
+
+.project-text {
+    max-width: 600px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+.project-text h3 {
+    font-size: 40px;
+    color: #ec0231;
+    margin-bottom: 20px;
+}
+
+.project-text p {
+    font-size: 20px;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+#contact {
+    background-image: url('images/Confetti Shapes.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 5% 0;
+}
+
+.contact-container {
+    text-align: center;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+.contact-intro {
+    font-size: 30px;
+    margin-bottom: 40px;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    font-size: 20px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.contact-item a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+    color: #ff4d4d;
+    text-shadow:
+        0 0 10px #ff1a1a,
+        0 0 20px #ff1a1a,
+        0 0 30px #ff4d4d,
+        0 0 50px #ff4d4d,
+        0 0 80px #ff6666;
+}
+
+/* Animation Keyframes */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Fade-in animation class */
+.fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Add delays for child elements if needed */
+.fade-in.delay-1 { animation-delay: 0.3s; }
+.fade-in.delay-2 { animation-delay: 0.6s; }
+.fade-in.delay-3 { animation-delay: 0.9s; }
+.fade-in.delay-4 { animation-delay: 1.2s; }
+
+
+
+</style>
+</head>
+<body>
+    <div>
+        <section>
+        <img src="images/Confetti Shapes.png" alt="background" class="bg">
+        <div class="nav" id="nav">
+        <div class="icons">
+        <img src="images/about.png" alt="about" style="padding-bottom: 2%;">
+        <img src="images/projects.png" alt="project" style="padding: 2% 9% 2% 9%; left: -2%;">
+        <img src="images/contact.png" alt="contact" style="padding-bottom: 2%;">
+        </div>
+        <ul>
+        <li><a href="#about"><b>ABOUT ME</b></a></li>
+        <li><a href="#project"><b>PROJECTS</b></a></li>
+        <li><a href="#contact"><b>CONTACT</a></li>
+        </ul>
+    </div>
+    <div class="main">
+    <h1> Hrushi Pawar</h1>
+    <p style="font-size: 25px; font-family: Poppins;">Frontend Developer</p>
+    </div>
+
+    <div class="media">
+        <img src="images/instagram.png" alt="instagram" style="padding: 20px;">
+        <img src="images/linkedin.png" alt="linkedin" style="padding: 20px;">
+        <img src="images/facebook.png" alt="facebook" style="padding: 20px;">
+        <img src="images/gmail.png" alt="gmail" style="padding: 20px;">
+    </div>
+    </section>
+
+    <section id="about">
+    <div class="fade-in">
+        <h2>About Me</h2>
+        <h3 style="color: white; text-align: left; font-size: 50px; font-family: Poppins; margin-left: 32%;">Hi, I'm Hrushi Pawar</h3>
+        <p style="color: gray;font-size: 30px; text-align: left; font-family: Poppins; margin-left: 32%;">
+            I'm a B.Tech graduate in Information Technology with a strong<br> 
+            passion for front-end development and user experience design. <br>
+
+            Proficient in HTML, CSS, and JavaScript, and continuously<br>  
+            expanding my skills in modern web and graphic design tools.<br>
+
+            I am driven to create clean, responsive, and user-focused web<br>
+            experiences, and I'm actively exploring popular frameworks<br>  
+            to build dynamic, interactive interfaces.
+        </p>
+        <div class="about-image">
+            <img src="images/me.png" alt="Hrushi Pawar">
+        </div>
+    </div>
+</section>
+
+
+    <section id="skills" class="fade-in">
+        <h2>Technical Skills</h2>
+        <div class="skills">
+            <div>
+                <h3>HTML</h3>
+                <img src="images/html-logo.png" alt="HTML">
+            </div>
+            <div>
+                <h3>CSS</h3>
+                <img src="images/css-logo.png" alt="CSS">
+            </div>
+            <div>
+                <h3>JavaScript</h3>
+                <img src="images/js-logo.png" alt="JavaScript">
+            </div>
+            <div>
+                <h3>React</h3>
+                <img src="images/react-logo.png" alt="React">
+            </div>
+        </div>
+    </section>
+
+    <section id="project" style="padding: 5% 0;">
+    <div class="project fade-in delay-2">
+        <h2>My Work</h2>
+
+        <div class="project">
+            <img src="images/fresh-meals.png" alt="Fresh Meals Screenshot" class="project-img">
+            <div class="project-text">
+                <h3>Fresh Meals</h3>
+                <p>
+                    Fresh Meals is an e-commerce site where users can explore and order a variety of ready-to-eat dishes. 
+                    It offers a clean interface for browsing meals, viewing details, and placing secure orders. 
+                    Built using HTML, CSS, JavaScript, and responsive design principles.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+<section id="contact">
+    <div class="contact-container">
+        <h2>Contact</h2>
+        <p class="contact-intro">
+            Feel free to reach out to me via email or connect on social media!
+        </p>
+
+        <div class="contact-details">
+            <div class="contact-item" class="contact-item fade-in delay-1">
+                <img src="images/contact.png" alt="Phone" width="30">
+                <span>7096229353</span>
+            </div>
+
+            <div class="contact-item" class="contact-item fade-in delay-2">
+                <img src="images/instagram.png" alt="Instagram" width="30">
+                <a href="https://www.instagram.com/rushiholic" target="_blank">@rushiholic</a>
+            </div>
+
+            <div class="contact-item" class="contact-item fade-in delay-3">
+                <img src="images/linkedin.png" alt="LinkedIn" width="30">
+                <a href="https://www.linkedin.com/in/hrushi-pawar" target="_blank">Hrushi Pawar</a>
+            </div>
+
+            <div class="contact-item" class="contact-item fade-in delay-4">
+                <img src="images/facebook.png" alt="Facebook" width="30">
+                <a href="https://www.facebook.com/hrushi.pawar" target="_blank">Hrushi Pawar</a>
+            </div>
+
+            <div class="contact-item" class="contact-item fade-in delay-5">
+                <img src="images/gmail.png" alt="Email" width="30">
+                <a href="mailto:hrushipawar28@gmail.com">hrushipawar28@gmail.com</a>
+            </div>
+        </div>
+
+        <h2>Let's Work Together!</h2>
+    </div>
+</section>
+    </div>
+
+    <script>
+    // Observe all elements with .fade-in class
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target); // Animate only once
+            }
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    // Attach observer to all .fade-in elements
+    document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+    });
+</script>
+
+</body>
+</html>
